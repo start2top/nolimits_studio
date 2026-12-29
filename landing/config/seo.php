@@ -1,0 +1,60 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | SEO лендинга
+    |--------------------------------------------------------------------------
+    |
+    | Правьте блок «SEO» в .env. Пустые OG-поля берутся из title/description.
+    | Коды верификации — из панелей Яндекс.Вебмастер и Google Search Console.
+    |
+    */
+
+    'title' => env('SEO_TITLE', 'Эффективный сайт для любого бизнеса — No Limits'),
+
+    'description' => env(
+        'SEO_DESCRIPTION',
+        'Веб-студия лендингов в Оренбурге. Одностраничник для получения заявок от клиентов: 6–8 экранов, форма в Telegram, админка. 3–5 дней. Работаем по РФ.'
+    ),
+
+    'keywords' => env(
+        'SEO_KEYWORDS',
+        'лендинг Оренбург, разработка лендинга, веб-студия Оренбург, лендинг под ключ, одностраничник для рекламы, создание лендинга, удалённая разработка сайтов РФ'
+    ),
+
+    'og_title' => env('SEO_OG_TITLE'),
+
+    'og_description' => env('SEO_OG_DESCRIPTION'),
+
+    'og_image' => env('SEO_OG_IMAGE', '/media/og-cover.png'),
+
+    'og_image_alt' => env('SEO_OG_IMAGE_ALT', 'No Limits — эффективный сайт для любого бизнеса'),
+
+    'city' => env('SEO_CITY', 'Оренбург'),
+
+    'region' => env('SEO_REGION', 'Оренбургская область'),
+
+    'region_code' => env('SEO_REGION_CODE', 'RU-ORE'),
+
+    'country' => env('SEO_COUNTRY', 'Россия'),
+
+    'geo_lat' => env('SEO_GEO_LAT', '51.7727'),
+
+    'geo_lng' => env('SEO_GEO_LNG', '55.0988'),
+
+    'index' => filter_var(env('SEO_INDEX', true), FILTER_VALIDATE_BOOLEAN),
+
+    'yandex_verification' => env('YANDEX_VERIFICATION'),
+
+    'google_verification' => env('GOOGLE_SITE_VERIFICATION'),
+
+    'offer_title' => env('SEO_OFFER_TITLE', 'Публичная оферта — No Limits'),
+
+    'offer_description' => env(
+        'SEO_OFFER_DESCRIPTION',
+        'Публичная оферта на разработку лендинга. Условия, оплата и реквизиты. No Limits, Оренбург, работа по всей России.'
+    ),
+
+];
