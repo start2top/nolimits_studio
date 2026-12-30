@@ -8,6 +8,7 @@
         @include('partials.favicons')
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @stack('head')
     </head>
     <body>
         <a class="skip-link" href="@yield('skip_href', '#content')">@yield('skip_label', 'К содержанию')</a>

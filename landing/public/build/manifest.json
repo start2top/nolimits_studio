@@ -1,7 +1,7 @@
 {
-  "_fonts-B79PMf29.css": {
-    "file": "assets/fonts-B79PMf29.css",
-    "src": "_fonts-B79PMf29.css"
+  "_fonts-Db8ngE1J.css": {
+    "file": "assets/fonts-Db8ngE1J.css",
+    "src": "_fonts-Db8ngE1J.css"
   },
   "_ibm-plex-mono-400-normal-B6RhGwqP.woff2": {
     "file": "assets/ibm-plex-mono-400-normal-B6RhGwqP.woff2",
@@ -35,16 +35,8 @@
     "file": "assets/ibm-plex-sans-500-normal-BgVn5rGT.woff",
     "src": "_ibm-plex-sans-500-normal-BgVn5rGT.woff"
   },
-  "_ibm-plex-sans-600-normal-Cu4Hd6ag.woff": {
-    "file": "assets/ibm-plex-sans-600-normal-Cu4Hd6ag.woff",
-    "src": "_ibm-plex-sans-600-normal-Cu4Hd6ag.woff"
-  },
-  "_ibm-plex-sans-600-normal-CuJfVYMP.woff2": {
-    "file": "assets/ibm-plex-sans-600-normal-CuJfVYMP.woff2",
-    "src": "_ibm-plex-sans-600-normal-CuJfVYMP.woff2"
-  },
   "resources/css/app.css": {
-    "file": "assets/app-C51TptK_.css",
+    "file": "assets/app-CoT4wCeq.css",
     "name": "app",
     "names": [
       "app.css"
@@ -53,7 +45,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-BCnpJqzF.js",
+    "file": "assets/app-RVoYJMSZ.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

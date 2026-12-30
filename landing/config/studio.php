@@ -17,7 +17,7 @@ return [
 
     'phone_href' => env('STUDIO_PHONE_HREF', 'tel:+79198521845'),
 
-    'email' => env('STUDIO_EMAIL', 'hello@nolimits.studio'),
+    'email' => env('STUDIO_EMAIL', 'nolimitslab@yandex.ru'),
 
     'telegram' => env('STUDIO_TELEGRAM', '@nolimits_studio'),
 

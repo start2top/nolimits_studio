@@ -5,14 +5,27 @@
 @section('skip_href', '#brief')
 @section('skip_label', site('texts.skip_label'))
 
+@php
+    $heroPoster = asset('media/hero-poster.webp').'?v='.filemtime(public_path('media/hero-poster.webp'));
+    $heroAnim = asset('media/hero.webp').'?v='.filemtime(public_path('media/hero.webp'));
+@endphp
+
+@push('head')
+        <link rel="preload" as="image" href="{{ $heroPoster }}" type="image/webp" fetchpriority="high">
+@endpush
+
 @section('content')
             <section class="hero">
                 <div class="hero-media" aria-hidden="true">
                     <img
                         class="hero-video"
-                        src="{{ asset('media/hero.webp') }}?v={{ filemtime(public_path('media/hero.webp')) }}"
+                        src="{{ $heroPoster }}"
                         alt=""
+                        width="1280"
+                        height="720"
                         decoding="async"
+                        fetchpriority="high"
+                        data-hero-src="{{ $heroAnim }}"
                         data-hero-loop-ms="14000"
                     >
                 </div>

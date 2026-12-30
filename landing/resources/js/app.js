@@ -73,23 +73,48 @@ const initHashlessNav = () => {
 const initHeroMedia = () => {
     const media = document.querySelector('.hero-video');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const desktop = window.matchMedia('(min-width: 861px)').matches;
 
-    if (!(media instanceof HTMLImageElement) || reduce) {
+    if (!(media instanceof HTMLImageElement) || reduce || !desktop) {
         return;
     }
 
-    const durationMs = Number(media.dataset.heroLoopMs);
-    if (!Number.isFinite(durationMs) || durationMs <= 0) {
+    const animSrc = media.dataset.heroSrc;
+    if (!animSrc) {
         return;
     }
 
-    // Chromium часто игнорирует loop в animated WebP — перезапускаем декодер.
-    let current = media;
-    window.setInterval(() => {
-        const next = current.cloneNode(true);
-        current.replaceWith(next);
-        current = next;
-    }, durationMs);
+    const startLoop = (node) => {
+        const durationMs = Number(node.dataset.heroLoopMs);
+        if (!Number.isFinite(durationMs) || durationMs <= 0) {
+            return;
+        }
+
+        // Chromium часто игнорирует loop в animated WebP — перезапускаем декодер.
+        let current = node;
+        window.setInterval(() => {
+            const next = current.cloneNode(true);
+            current.replaceWith(next);
+            current = next;
+        }, durationMs);
+    };
+
+    const loadAnim = () => {
+        const img = document.querySelector('.hero-video');
+        if (!(img instanceof HTMLImageElement) || img.dataset.heroLoaded === '1') {
+            return;
+        }
+
+        img.dataset.heroLoaded = '1';
+        img.addEventListener('load', () => startLoop(img), { once: true });
+        img.src = animSrc;
+    };
+
+    if (document.readyState === 'complete') {
+        loadAnim();
+    } else {
+        window.addEventListener('load', loadAnim, { once: true });
+    }
 };
 
 document.addEventListener('DOMContentLoaded', () => {

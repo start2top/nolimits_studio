@@ -10,7 +10,7 @@ export default defineConfig({
             refresh: true,
             fonts: [
                 bunny('IBM Plex Sans', {
-                    weights: [400, 500, 600],
+                    weights: [400, 500],
                 }),
                 bunny('IBM Plex Mono', {
                     weights: [400, 500],

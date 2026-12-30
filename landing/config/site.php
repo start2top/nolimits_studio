@@ -186,7 +186,7 @@ return [
                 'fields' => [
                     'phone' => ['label' => 'Телефон (как на сайте)', 'default' => '+7 919 852 18 45'],
                     'phone_href' => ['label' => 'Ссылка телефона', 'hint' => 'tel:+79198521845', 'default' => 'tel:+79198521845'],
-                    'email' => ['label' => 'Почта', 'type' => 'email', 'default' => 'hello@nolimits.studio'],
+                    'email' => ['label' => 'Почта', 'type' => 'email', 'default' => 'nolimitslab@yandex.ru'],
                     'telegram' => ['label' => 'Telegram (текст)', 'default' => '@nolimits_studio'],
                     'telegram_url' => ['label' => 'Ссылка Telegram', 'default' => 'https://t.me/nolimits_studio'],
                     'whatsapp_url' => ['label' => 'Ссылка WhatsApp', 'hint' => 'Пустое поле скроет кнопки WhatsApp.', 'default' => 'https://wa.me/79198521845'],
