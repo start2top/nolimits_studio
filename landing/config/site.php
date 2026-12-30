@@ -213,12 +213,11 @@ return [
                 'fields' => [
                     'title' => ['label' => 'Title', 'type' => 'textarea', 'default' => 'Эффективный сайт для любого бизнеса — No Limits'],
                     'description' => ['label' => 'Description', 'type' => 'textarea', 'default' => 'Веб-студия лендингов в Оренбурге. Одностраничник для получения заявок от клиентов: 6–8 экранов, форма в Telegram, админка. 3–5 дней. Работаем по РФ.'],
-                    'keywords' => ['label' => 'Keywords', 'type' => 'textarea', 'default' => 'лендинг Оренбург, разработка лендинга, веб-студия Оренбург, лендинг под ключ, одностраничник для рекламы, создание лендинга, удалённая разработка сайтов РФ'],
                     'index' => ['label' => 'Индексировать сайт (index, follow)', 'type' => 'boolean', 'default' => true],
                 ],
             ],
             'og' => [
-                'label' => 'Open Graph / соцсети',
+                'label' => 'Open Graph',
                 'fields' => [
                     'og_title' => ['label' => 'OG Title', 'hint' => 'Пустое = как Title', 'default' => ''],
                     'og_description' => ['label' => 'OG Description', 'type' => 'textarea', 'hint' => 'Пустое = как Description', 'default' => ''],

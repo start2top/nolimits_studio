@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <title>@yield('title', 'Заявки') — {{ config('app.name') }}</title>
+        <title>@yield('title', 'Админка') — {{ config('app.name') }}</title>
         <meta name="robots" content="noindex, nofollow">
         @include('partials.favicons')
         @fonts
@@ -13,7 +13,7 @@
     <body class="admin-body">
         <header class="admin-bar">
             <div class="wrap header-inner">
-                <a class="logo" href="{{ route('admin.bookings.index') }}">
+                <a class="logo" href="{{ route('admin.home') }}">
                     @include('partials.brand-mark')
                     <span class="logo-word">
                         No Limits
@@ -21,10 +21,6 @@
                     </span>
                 </a>
                 <nav class="admin-bar-actions" aria-label="Разделы админки">
-                    <a
-                        href="{{ route('admin.bookings.index') }}"
-                        @class(['is-current' => request()->routeIs('admin.bookings.*')])
-                    >Заявки</a>
                     <a
                         href="{{ route('admin.content.edit', 'texts') }}"
                         @class(['is-current' => request()->routeIs('admin.content.*') && request()->route('group') === 'texts'])

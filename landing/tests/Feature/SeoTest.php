@@ -20,7 +20,11 @@ class SeoTest extends TestCase
             ->assertSee('No Limits — эффективный сайт для любого бизнеса', false)
             ->assertSee('geo.placename', false)
             ->assertSee('Веб-студия в Оренбург', false)
-            ->assertDontSee('Веб-студия · Оренбург · по РФ', false);
+            ->assertDontSee('Веб-студия · Оренбург · по РФ', false)
+            ->assertDontSee('name="keywords"', false)
+            ->assertDontSee('twitter:card', false)
+            ->assertDontSee('name="ICBM"', false)
+            ->assertDontSee('hreflang', false);
     }
 
     public function test_robots_and_sitemap(): void
@@ -30,6 +34,7 @@ class SeoTest extends TestCase
         $this->get('/robots.txt')
             ->assertOk()
             ->assertSee('Disallow: /admin', false)
+            ->assertDontSee('Disallow: /booking', false)
             ->assertSee('Sitemap:', false);
 
         $this->get('/sitemap.xml')

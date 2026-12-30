@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\Booking;
 use App\Models\Brief;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -16,23 +15,6 @@ class TelegramService
     {
         return filled(config('services.telegram.bot_token'))
             && filled(config('services.telegram.chat_id'));
-    }
-
-    public function notifyNewBooking(Booking $booking): void
-    {
-        $tz = (string) config('booking.timezone');
-        $when = $booking->slot->timezone($tz)->translatedFormat('d.m.Y H:i');
-
-        $text = implode("\n", [
-            'Новый запрос на звонок',
-            '',
-            'Имя: '.$this->escape($booking->name),
-            'Телефон: '.$this->escape($booking->phone),
-            'Слот: '.$this->escape($when),
-            'Статус: '.$this->escape($booking->status->label()),
-        ]);
-
-        $this->send($text);
     }
 
     public function notifyNewBrief(Brief $brief): void
@@ -57,23 +39,6 @@ class TelegramService
         }
 
         $this->send(trim(implode("\n", $lines)));
-    }
-
-    public function notifyCalendarConflict(Booking $booking): void
-    {
-        $tz = (string) config('booking.timezone');
-        $when = $booking->slot->timezone($tz)->translatedFormat('d.m.Y H:i');
-
-        $text = implode("\n", [
-            'Конфликт Google Calendar',
-            '',
-            'Слот уже занят в календаре. Заявка #'.$booking->id.' сохранена на сайте, событие не создано.',
-            'Имя: '.$this->escape($booking->name),
-            'Телефон: '.$this->escape($booking->phone),
-            'Слот: '.$this->escape($when),
-        ]);
-
-        $this->send($text);
     }
 
     public function send(string $text): void

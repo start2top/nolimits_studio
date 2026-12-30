@@ -17,17 +17,21 @@ class AdminSiteSettingsTest extends TestCase
         $this->get('/admin/seo')->assertRedirect('/admin/login');
     }
 
-    public function test_admin_sees_content_tabs_without_status_filters(): void
+    public function test_admin_sees_content_tabs_without_bookings(): void
     {
         $admin = User::factory()->create();
 
         $this->actingAs($admin)
             ->get('/admin')
+            ->assertRedirect('/admin/texts');
+
+        $this->actingAs($admin)
+            ->get('/admin/texts')
             ->assertOk()
-            ->assertSee('Заявки')
             ->assertSee('Тексты')
             ->assertSee('Контакты')
             ->assertSee('SEO')
+            ->assertDontSee('Заявки')
             ->assertDontSee('Фильтр по статусу')
             ->assertDontSee('Google Calendar');
     }

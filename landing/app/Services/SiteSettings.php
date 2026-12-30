@@ -104,12 +104,6 @@ class SiteSettings
 
             config(['seo.'.$key => $value]);
         }
-
-        config([
-            'booking.metrics' => $this->metrics(),
-            'booking.services' => $this->services(),
-            'booking.steps' => $this->steps(),
-        ]);
     }
 
     /**

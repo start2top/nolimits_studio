@@ -74,14 +74,6 @@ const initHeroMedia = () => {
     const media = document.querySelector('.hero-video');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (media instanceof HTMLVideoElement) {
-        if (!reduce) {
-            media.play().catch(() => {});
-        }
-
-        return;
-    }
-
     if (!(media instanceof HTMLImageElement) || reduce) {
         return;
     }

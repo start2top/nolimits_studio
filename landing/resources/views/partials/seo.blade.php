@@ -85,13 +85,8 @@
 @endphp
 <title>{{ $seoTitle }}</title>
 <meta name="description" content="{{ $seoDescription }}">
-@if (filled(config('seo.keywords')))
-    <meta name="keywords" content="{{ config('seo.keywords') }}">
-@endif
 <meta name="robots" content="{{ $index }}">
 <link rel="canonical" href="{{ $canonical }}">
-<link rel="alternate" hreflang="ru" href="{{ $canonical }}">
-<link rel="alternate" hreflang="x-default" href="{{ $canonical }}">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
@@ -102,15 +97,9 @@
 <meta property="og:image" content="{{ $seoImageUrl }}">
 <meta property="og:image:alt" content="{{ config('seo.og_image_alt') }}">
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ $seoOgTitle }}">
-<meta name="twitter:description" content="{{ $seoOgDescription }}">
-<meta name="twitter:image" content="{{ $seoImageUrl }}">
-
 <meta name="geo.region" content="{{ config('seo.region_code') }}">
 <meta name="geo.placename" content="{{ config('seo.city') }}">
 <meta name="geo.position" content="{{ config('seo.geo_lat') }};{{ config('seo.geo_lng') }}">
-<meta name="ICBM" content="{{ config('seo.geo_lat') }}, {{ config('seo.geo_lng') }}">
 
 @if (filled(config('seo.yandex_verification')))
     <meta name="yandex-verification" content="{{ config('seo.yandex_verification') }}">

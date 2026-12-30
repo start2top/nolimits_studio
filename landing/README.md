@@ -1,6 +1,6 @@
-# No Limits — лендинг с онлайн-записью
+# No Limits — лендинг веб-студии
 
-Laravel + Blade + ванильный JS. Локально SQLite, на хостинге — MySQL. Очередь `database`: Telegram и Google Calendar уходят в Job, чтобы форма не ждала внешние API.
+Laravel + Blade + ванильный JS. Локально SQLite, на хостинге — MySQL. Очередь `database`: бриф уходит в Telegram через Job (на лендинге — сразу, `dispatchSync`).
 
 ## Запуск локально
 
@@ -56,27 +56,9 @@ php artisan schedule:run
 
 ## Бриф
 
-На втором экране лендинга — пошаговый опросник (12 шагов). Ответы уходят `fetch` на `POST /brief`, сохраняются в `briefs` и в очередь на Telegram.
+На лендинге — пошаговый опросник (12 шагов) в модальном окне. Ответы уходят `fetch` на `POST /brief`, сохраняются в `briefs` и в Telegram.
 
 Вопросы: `config/brief.php`.
-
-## Google Calendar
-
-Прямые HTTP-запросы к Calendar API, пакет `google/apiclient` не нужен.
-
-1. Google Cloud Console: проект → включить **Google Calendar API**.
-2. OAuth consent screen + OAuth Client ID типа **Web application**.
-3. Redirect URI: `{APP_URL}/admin/google/callback`  
-   Локально: `http://localhost:8000/admin/google/callback`
-4. `GOOGLE_CLIENT_ID` и `GOOGLE_CLIENT_SECRET` в `.env`.
-5. Войдите в админку → **Google Calendar** (или `php artisan google:auth` и откройте URL).
-6. После редиректа скопируйте refresh token в `GOOGLE_REFRESH_TOKEN`.
-7. `GOOGLE_CALENDAR_ID=primary` или id календаря.
-8. `php artisan config:clear`
-
-Job перед созданием события проверяет `freebusy`. Если слот в календаре занят, событие не создаётся, в Telegram уходит предупреждение.
-
-Пока ключи пустые, заявки сохраняются, внешние вызовы пропускаются.
 
 ## Telegram
 
@@ -120,9 +102,10 @@ DB_PASSWORD=...
 | GET | `/offer` | Публичная оферта (`OFFER_ENABLED=true`) |
 | POST | `/brief` | Бриф перед разработкой |
 | GET | `/admin/login` | Вход |
-| GET | `/admin` | Список заявок |
-| PATCH | `/admin/bookings/{id}` | Статус |
-| DELETE | `/admin/bookings/{id}` | Удаление |
+| GET | `/admin` | Админка (тексты) |
+| GET | `/admin/texts` | Управление текстами |
+| GET | `/admin/contacts` | Управление контактами |
+| GET | `/admin/seo` | Управление SEO |
 
 ## Тесты
 

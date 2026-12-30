@@ -15,7 +15,6 @@ class RobotsController extends Controller
             'User-agent: *',
             $index ? 'Allow: /' : 'Disallow: /',
             'Disallow: /admin',
-            'Disallow: /booking',
             'Disallow: /brief',
             '',
             'Sitemap: '.$sitemap,
