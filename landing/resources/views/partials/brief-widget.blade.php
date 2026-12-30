@@ -5,7 +5,7 @@
 <div
     class="brief"
     id="brief-widget"
-    data-store-url="{{ route('brief.store') }}"
+    data-store-url="/brief"
 >
     <div class="brief-progress">
         <span id="brief-step-label">1 / {{ count($briefQuestions) }}</span>
@@ -13,6 +13,7 @@
     </div>
 
     <form class="brief-form" id="brief-form" novalidate>
+        @csrf
         @foreach ($briefQuestions as $index => $question)
             <fieldset
                 class="brief-step"

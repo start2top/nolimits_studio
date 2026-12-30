@@ -29,28 +29,55 @@ class SeoTest extends TestCase
 
     public function test_robots_and_sitemap(): void
     {
-        config(['offer.enabled' => false]);
+        config([
+            'app.url' => 'http://localhost',
+            'offer.enabled' => false,
+            'seo.index' => true,
+        ]);
 
         $this->get('/robots.txt')
             ->assertOk()
+            ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
             ->assertSee('Disallow: /admin', false)
+            ->assertSee('Disallow: /brief', false)
             ->assertDontSee('Disallow: /booking', false)
-            ->assertSee('Sitemap:', false);
+            ->assertSee('Host: http://localhost', false)
+            ->assertSee('Sitemap: http://localhost/sitemap.xml', false)
+            ->assertHeaderMissing('Set-Cookie');
 
         $this->get('/sitemap.xml')
             ->assertOk()
-            ->assertSee('<loc>', false)
-            ->assertSee(route('landing'), false)
-            ->assertDontSee(route('offer'), false);
+            ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
+            ->assertSee('<loc>http://localhost</loc>', false)
+            ->assertDontSee('http://localhost/offer', false)
+            ->assertHeaderMissing('Set-Cookie');
     }
 
     public function test_sitemap_includes_offer_when_enabled(): void
     {
-        config(['offer.enabled' => true]);
+        config([
+            'app.url' => 'http://localhost',
+            'offer.enabled' => true,
+        ]);
 
         $this->get('/sitemap.xml')
             ->assertOk()
-            ->assertSee(route('offer'), false);
+            ->assertSee('<loc>http://localhost/offer</loc>', false);
+    }
+
+    public function test_robots_blocks_non_canonical_host(): void
+    {
+        config([
+            'app.url' => 'https://nolimitslab.ru',
+            'seo.index' => true,
+        ]);
+
+        $this->withServerVariables(['HTTP_HOST' => 'nolimits.xsph.ru'])
+            ->get('/robots.txt')
+            ->assertOk()
+            ->assertSee("User-agent: *\nDisallow: /\n", false)
+            ->assertDontSee('Sitemap:', false)
+            ->assertDontSee("Allow: /\n", false);
     }
 
     public function test_admin_is_noindex(): void

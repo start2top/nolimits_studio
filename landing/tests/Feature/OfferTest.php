@@ -36,6 +36,18 @@ class OfferTest extends TestCase
             ->assertSee('hello@nolimits.studio');
     }
 
+    public function test_offer_uses_contractor_defaults(): void
+    {
+        config(['offer.enabled' => true]);
+
+        $this->get('/offer')
+            ->assertOk()
+            ->assertSee('Рахманин Владислав Юрьевич', false)
+            ->assertSee('561023883606', false)
+            ->assertDontSee('[ФИО]', false)
+            ->assertDontSee('[ИНН]', false);
+    }
+
     public function test_landing_links_to_offer_when_enabled(): void
     {
         config(['offer.enabled' => true]);

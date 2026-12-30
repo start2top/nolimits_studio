@@ -1,5 +1,7 @@
 const csrfToken = () =>
-    document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '';
+    document.querySelector('#brief-form input[name="_token"]')?.value
+    || document.querySelector('meta[name="csrf-token"]')?.getAttribute('content')
+    || '';
 
 const setError = (root, field, message) => {
     const node = root.querySelector(`[data-error-for="${field}"]`);
@@ -240,13 +242,17 @@ export function initBrief(root) {
         try {
             const response = await fetch(storeUrl, {
                 method: 'POST',
+                credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
                     Accept: 'application/json',
                     'X-CSRF-TOKEN': csrfToken(),
                     'X-Requested-With': 'XMLHttpRequest',
                 },
-                body: JSON.stringify(payload()),
+                body: JSON.stringify({
+                    ...payload(),
+                    _token: csrfToken(),
+                }),
             });
 
             const body = await response.json().catch(() => ({}));

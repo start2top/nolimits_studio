@@ -5,6 +5,18 @@
 
     RewriteEngine On
 
+    # Let's Encrypt HTTP-01: не отдавать challenge в Laravel
+    RewriteRule ^\.well-known/acme-challenge/ - [L]
+
+    # Канонический хост для поисковиков: https://nolimitslab.ru
+    RewriteCond %{HTTP_HOST} ^www\.nolimitslab\.ru$ [NC]
+    RewriteRule ^ https://nolimitslab.ru%{REQUEST_URI} [R=301,L]
+
+    RewriteCond %{HTTP_HOST} ^nolimitslab\.ru$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://nolimitslab.ru%{REQUEST_URI} [R=301,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

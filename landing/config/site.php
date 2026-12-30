@@ -192,6 +192,8 @@ return [
                     'whatsapp_url' => ['label' => 'Ссылка WhatsApp', 'hint' => 'Пустое поле скроет кнопки WhatsApp.', 'default' => 'https://wa.me/79198521845'],
                     'hours' => ['label' => 'Часы работы', 'default' => 'Пн–Пт, 10:00–19:00'],
                     'address' => ['label' => 'Адрес / география (скрыто на сайте, нужно для SEO)', 'default' => 'Оренбург, удалённо и по РФ'],
+                    'offer_contractor' => ['label' => 'Оферта: ФИО исполнителя', 'default' => 'Рахманин Владислав Юрьевич'],
+                    'offer_inn' => ['label' => 'Оферта: ИНН', 'default' => '561023883606'],
                 ],
             ],
             'partners' => [

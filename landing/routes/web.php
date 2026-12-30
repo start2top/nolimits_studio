@@ -11,8 +11,22 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingController::class)->name('landing');
 Route::get('/offer', OfferController::class)->name('offer');
-Route::get('/robots.txt', RobotsController::class)->name('robots');
-Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+
+$seoWithoutSession = [
+    \Illuminate\Cookie\Middleware\EncryptCookies::class,
+    \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+    \Illuminate\Session\Middleware\StartSession::class,
+    \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+    \App\Http\Middleware\NoStoreHtml::class,
+];
+
+Route::get('/robots.txt', RobotsController::class)
+    ->withoutMiddleware($seoWithoutSession)
+    ->name('robots');
+Route::get('/sitemap.xml', SitemapController::class)
+    ->withoutMiddleware($seoWithoutSession)
+    ->name('sitemap');
 
 Route::post('/brief', [BriefController::class, 'store'])
     ->middleware('throttle:8,1')

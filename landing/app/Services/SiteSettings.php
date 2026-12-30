@@ -87,6 +87,13 @@ class SiteSettings
             }
         }
 
+        if (array_key_exists('offer_contractor', $contacts) && filled($contacts['offer_contractor'])) {
+            config(['offer.contractor' => $contacts['offer_contractor']]);
+        }
+        if (array_key_exists('offer_inn', $contacts) && filled($contacts['offer_inn'])) {
+            config(['offer.inn' => $contacts['offer_inn']]);
+        }
+
         $partners = config('studio.partners', []);
         foreach ($partners as $i => $partner) {
             $urlKey = 'partner_'.($partner['id'] ?? '').'_url';

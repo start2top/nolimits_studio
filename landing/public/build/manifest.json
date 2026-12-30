@@ -44,7 +44,7 @@
     "src": "_ibm-plex-sans-600-normal-CuJfVYMP.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-CzyEiVKw.css",
+    "file": "assets/app-C51TptK_.css",
     "name": "app",
     "names": [
       "app.css"
@@ -53,7 +53,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-Cez7-0tn.js",
+    "file": "assets/app-BCnpJqzF.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

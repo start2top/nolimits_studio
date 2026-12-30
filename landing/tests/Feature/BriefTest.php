@@ -57,6 +57,7 @@ class BriefTest extends TestCase
             ->assertSee('Обсудить проект')
             ->assertSee('id="brief-modal"', false)
             ->assertSee('data-brief-open', false)
+            ->assertSee('data-store-url="/brief"', false)
             ->assertSee('Это займёт 3–5 минут. Либо напишите в мессенджеры')
             ->assertDontSee('Выберите время — перезвоним сами.')
             ->assertDontSee('id="booking-widget"', false);

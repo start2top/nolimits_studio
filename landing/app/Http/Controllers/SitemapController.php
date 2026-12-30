@@ -8,9 +8,11 @@ class SitemapController extends Controller
 {
     public function __invoke(): Response
     {
+        $origin = rtrim((string) config('app.url'), '/');
+
         $urls = [
             [
-                'loc' => route('landing'),
+                'loc' => $origin,
                 'changefreq' => 'weekly',
                 'priority' => '1.0',
             ],
@@ -18,7 +20,7 @@ class SitemapController extends Controller
 
         if (config('offer.enabled')) {
             $urls[] = [
-                'loc' => route('offer'),
+                'loc' => $origin.'/offer',
                 'changefreq' => 'monthly',
                 'priority' => '0.4',
             ];
@@ -28,6 +30,7 @@ class SitemapController extends Controller
 
         return response($xml, 200, [
             'Content-Type' => 'application/xml; charset=UTF-8',
+            'Cache-Control' => 'public, max-age=3600',
         ]);
     }
 }

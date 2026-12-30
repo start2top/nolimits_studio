@@ -5,7 +5,7 @@
     $seoOgDescription = config('seo.og_description') ?: $seoDescription;
     $seoImage = config('seo.og_image');
     $seoImageUrl = str_starts_with((string) $seoImage, 'http') ? $seoImage : url($seoImage);
-    $canonical = url()->current();
+    $canonical = rtrim((string) config('app.url'), '/').(request()->path() === '/' ? '' : '/'.ltrim(request()->path(), '/'));
     $index = config('seo.index') ? 'index, follow' : 'noindex, nofollow';
     $phone = preg_replace('/[^\d+]/', '', (string) config('studio.phone_href')) ?: '+79198521845';
     $sameAs = array_values(array_filter([
