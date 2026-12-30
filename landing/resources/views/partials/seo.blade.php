@@ -53,8 +53,8 @@
                     '@type' => 'Offer',
                     'itemOffered' => [
                         '@type' => 'Service',
-                        'name' => 'Разработка лендинга',
-                        'description' => 'Одностраничник для получения заявок от клиентов. Оренбург и удалённо по России.',
+                        'name' => config('seo.schema_service_name'),
+                        'description' => config('seo.schema_service_description'),
                         'areaServed' => config('seo.country'),
                     ],
                 ],

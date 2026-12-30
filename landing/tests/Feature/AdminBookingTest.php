@@ -17,7 +17,7 @@ class AdminBookingTest extends TestCase
         $this->get('/admin')->assertRedirect('/admin/login');
     }
 
-    public function test_admin_can_view_and_filter_bookings(): void
+    public function test_admin_can_view_bookings(): void
     {
         $admin = User::factory()->create();
         Booking::factory()->create(['name' => 'Новая заявка']);
@@ -28,13 +28,8 @@ class AdminBookingTest extends TestCase
             ->assertOk()
             ->assertSee('Новая заявка')
             ->assertSee('Подтверждённая')
-            ->assertDontSee('Google Calendar');
-
-        $this->actingAs($admin)
-            ->get('/admin?status=confirmed')
-            ->assertOk()
-            ->assertSee('Подтверждённая')
-            ->assertDontSee('Новая заявка');
+            ->assertDontSee('Google Calendar')
+            ->assertDontSee('Фильтр по статусу');
     }
 
     public function test_admin_can_update_status_and_delete_booking(): void

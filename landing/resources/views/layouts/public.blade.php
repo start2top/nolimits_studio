@@ -21,13 +21,13 @@
                     @include('partials.brand-mark')
                     <span class="logo-word">
                         No Limits
-                        <span class="logo-tag">studio</span>
+                        <span class="logo-tag">{{ site('texts.logo_tag') }}</span>
                     </span>
                 </a>
                 <nav class="nav" aria-label="Навигация">
-                    <a href="/#services">Услуги</a>
-                    <a href="/#system">Как работает</a>
-                    <a href="/#brief" data-brief-open>Бриф</a>
+                    <a href="/#services">{{ site('texts.nav_services') }}</a>
+                    <a href="/#system">{{ site('texts.nav_system') }}</a>
+                    <a href="/#brief" data-brief-open>{{ site('texts.nav_brief') }}</a>
                 </nav>
             </div>
         </header>
@@ -43,14 +43,14 @@
             <div class="wrap footer-inner">
                 <span class="footer-brand">
                     @include('partials.brand-mark')
-                    <span class="footer-brand-text">No Limits · лендинги</span>
+                    <span class="footer-brand-text">{{ site('texts.footer_brand') }}</span>
                 </span>
                 <nav class="footer-nav" aria-label="Документы">
                     @if (config('offer.enabled'))
                         <a
                             href="{{ route('offer', absolute: false) }}"
                             @if (request()->routeIs('offer')) aria-current="page" @endif
-                        >Публичная оферта</a>
+                        >{{ site('texts.footer_offer') }}</a>
                     @endif
                     <span>© {{ date('Y') }}</span>
                 </nav>

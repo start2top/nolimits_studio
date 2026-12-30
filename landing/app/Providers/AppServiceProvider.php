@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Services\SiteSettings;
 use Carbon\Carbon;
 use Illuminate\Support\ServiceProvider;
 
@@ -12,7 +13,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        require_once app_path('helpers.php');
+        $this->app->singleton(SiteSettings::class);
     }
 
     /**
@@ -22,5 +24,6 @@ class AppServiceProvider extends ServiceProvider
     {
         // Русские названия месяцев/дней для уведомлений и админки
         Carbon::setLocale(config('app.locale', 'ru'));
+        $this->app->make(SiteSettings::class)->overlay();
     }
 }

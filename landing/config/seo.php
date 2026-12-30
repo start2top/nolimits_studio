@@ -57,4 +57,11 @@ return [
         'Публичная оферта на разработку лендинга. Условия, оплата и реквизиты. No Limits, Оренбург, работа по всей России.'
     ),
 
+    'schema_service_name' => env('SEO_SCHEMA_SERVICE_NAME', 'Разработка лендинга'),
+
+    'schema_service_description' => env(
+        'SEO_SCHEMA_SERVICE_DESCRIPTION',
+        'Одностраничник для получения заявок от клиентов. Оренбург и удалённо по России.'
+    ),
+
 ];

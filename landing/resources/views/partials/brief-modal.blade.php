@@ -6,17 +6,15 @@
     <div class="brief-modal-panel">
         <div class="brief-modal-head">
             <div class="brief-modal-intro">
-                <p class="eyebrow">Бриф</p>
-                <h2 id="brief-modal-title">Опросник перед разработкой лендинга</h2>
-                <p class="brief-modal-note">
-                    3–5 минут. Ответы сразу задают структуру, блоки и функционал.
-                </p>
+                <p class="eyebrow">{{ site('texts.brief.eyebrow') }}</p>
+                <h2 id="brief-modal-title">{{ site('texts.brief.title') }}</h2>
+                <p class="brief-modal-note">{{ site('texts.brief.note') }}</p>
             </div>
             <button
                 class="brief-modal-close"
                 type="button"
                 data-brief-close
-                aria-label="Закрыть бриф"
+                aria-label="{{ site('texts.brief.close') }}"
             >
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
                     <path

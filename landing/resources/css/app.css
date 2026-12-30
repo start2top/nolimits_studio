@@ -1482,10 +1482,15 @@ body.is-brief-open .messengers {
 
 .admin-bar-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1.25rem;
+    gap: 0.75rem 1.25rem;
     font-size: 0.9rem;
     color: var(--color-muted);
+}
+
+.admin-bar-actions a.is-current {
+    color: var(--color-ink);
 }
 
 .admin-main {
@@ -1576,6 +1581,70 @@ body.is-brief-open .messengers {
 
 .link-btn.danger {
     color: var(--color-danger);
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 56rem;
+}
+
+.admin-fieldset {
+    margin: 0;
+    padding: 1.15rem 1.2rem 1.3rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+}
+
+.admin-fieldset legend {
+    padding: 0 0.4rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.admin-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 860px) {
+    .admin-fields {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-fields .field-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+.admin-hint {
+    margin: 0.35rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+}
+
+.admin-form textarea {
+    width: 100%;
+    min-height: 5.5rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+    background: var(--color-elevated);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 16px;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.admin-form textarea:focus {
+    outline: 1px solid var(--color-accent);
+    border-color: var(--color-accent);
 }
 
 .login-card {

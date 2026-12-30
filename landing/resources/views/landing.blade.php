@@ -3,7 +3,7 @@
 @section('title', config('seo.title'))
 @section('description', config('seo.description'))
 @section('skip_href', '#brief')
-@section('skip_label', 'К брифу')
+@section('skip_label', site('texts.skip_label'))
 
 @section('content')
             <section class="hero">
@@ -19,17 +19,14 @@
                 <div class="hero-veil" aria-hidden="true"></div>
                 <div class="wrap hero-grid">
                     <div class="hero-copy">
-                        <p class="eyebrow">Веб-студия · Лендинги</p>
-                        <h1>Эффективный сайт для любого бизнеса</h1>
-                        <p class="lead">
-                            Одностраничник для получения заявок от клиентов.
-                            6–8 экранов, форма в Telegram, админка. 3–5 дней.
-                        </p>
+                        <p class="eyebrow">{{ site('texts.hero.eyebrow') }}</p>
+                        <h1>{{ site('texts.hero.h1') }}</h1>
+                        <p class="lead">{{ site('texts.hero.lead') }}</p>
                         <div class="hero-actions">
                             <button class="btn btn-accent" type="button" data-brief-open>
-                                Оставить заявку
+                                {{ site('texts.hero.cta') }}
                             </button>
-                            <p class="hero-aside">3–5 минут. Ответы сразу задают структуру и объём.</p>
+                            <p class="hero-aside">{{ site('texts.hero.aside') }}</p>
                         </div>
                     </div>
                     <div class="hero-panel" aria-hidden="true">
@@ -39,15 +36,15 @@
                                 <em>landing / convert</em>
                             </div>
                             <div class="hero-frame-body">
-                                <p class="hero-frame-kicker">offer → proof → request</p>
-                                <p class="hero-frame-title">Оффер: что клиент получит и почему сейчас</p>
+                                <p class="hero-frame-kicker">{{ site('texts.hero.frame_kicker') }}</p>
+                                <p class="hero-frame-title">{{ site('texts.hero.frame_title') }}</p>
                                 <p class="hero-frame-line"></p>
                                 <p class="hero-frame-line short"></p>
-                                <div class="hero-frame-cta">Оставить заявку</div>
+                                <div class="hero-frame-cta">{{ site('texts.hero.frame_cta') }}</div>
                                 <ul class="hero-frame-stats">
-                                    <li>форма на первом экране</li>
-                                    <li>заявки в Telegram</li>
-                                    <li>срок 3–5 дней</li>
+                                    <li>{{ site('texts.hero.frame_stat_1') }}</li>
+                                    <li>{{ site('texts.hero.frame_stat_2') }}</li>
+                                    <li>{{ site('texts.hero.frame_stat_3') }}</li>
                                 </ul>
                             </div>
                         </div>
@@ -58,14 +55,12 @@
             <section id="brief" class="section section-brief">
                 <div class="wrap brief-teaser">
                     <div class="section-head">
-                        <p class="eyebrow">Бриф</p>
-                        <h2>Пара вопросов о проекте — и можно стартовать</h2>
-                        <p class="section-note">
-                            3–5 минут. Чтобы было понимание, как лучше сделать страницу под вашу задачу.
-                        </p>
+                        <p class="eyebrow">{{ site('texts.brief_teaser.eyebrow') }}</p>
+                        <h2>{{ site('texts.brief_teaser.h2') }}</h2>
+                        <p class="section-note">{{ site('texts.brief_teaser.note') }}</p>
                     </div>
                     <button class="btn btn-accent" type="button" data-brief-open>
-                        Начать
+                        {{ site('texts.brief_teaser.cta') }}
                     </button>
                 </div>
             </section>
@@ -84,12 +79,9 @@
             <section id="services" class="section">
                 <div class="wrap">
                     <div class="section-head">
-                        <p class="eyebrow">Услуги</p>
-                        <h2>Что входит в лендинг</h2>
-                        <p class="section-note">
-                            Одна страница под заявку: 6–8 экранов, форма в Telegram, админка,
-                            базовая SEO-настройка и запуск на хостинге.
-                        </p>
+                        <p class="eyebrow">{{ site('texts.services.eyebrow') }}</p>
+                        <h2>{{ site('texts.services.h2') }}</h2>
+                        <p class="section-note">{{ site('texts.services.note') }}</p>
                     </div>
                     <ul class="services">
                         @foreach ($services as $service)
@@ -111,8 +103,8 @@
             <section id="process" class="section section-alt">
                 <div class="wrap">
                     <div class="section-head">
-                        <p class="eyebrow">Процесс</p>
-                        <h2>Бриф → структура → сборка.</h2>
+                        <p class="eyebrow">{{ site('texts.process.eyebrow') }}</p>
+                        <h2>{{ site('texts.process.h2') }}</h2>
                     </div>
                     <ol class="steps">
                         @foreach ($steps as $step)
@@ -129,20 +121,19 @@
             <section id="system" class="section section-system">
                 <div class="wrap system-layout">
                     <div class="section-head">
-                        <p class="eyebrow">Контур страницы</p>
-                        <h2>Как трафик превращается в звонок</h2>
-                        <p class="section-note" id="system-hint">
-                            Наведите курсор на схему: от рекламы до заявки. Кликните этап — покажу, что в нём делаем.
-                        </p>
+                        <p class="eyebrow">{{ site('texts.system.eyebrow') }}</p>
+                        <h2>{{ site('texts.system.h2') }}</h2>
+                        <p class="section-note" id="system-hint">{{ site('texts.system.hint') }}</p>
                         <p class="system-caption" id="system-caption"></p>
                     </div>
                     <div class="system-stage">
+                        <script type="application/json" id="system-nodes">@json($funnel)</script>
                         <canvas
                             id="system-canvas"
                             width="960"
                             height="420"
                             role="img"
-                            aria-label="Интерактивная схема: трафик, экран, доверие, заявка, звонок"
+                            aria-label="{{ site('texts.system.aria') }}"
                         ></canvas>
                     </div>
                 </div>
@@ -152,8 +143,8 @@
                 <section id="partners" class="partners" aria-labelledby="partners-title">
                     <div class="wrap partners-inner">
                         <div class="partners-copy">
-                            <p class="eyebrow">Партнёры</p>
-                            <h2 id="partners-title">Официальный партнёр</h2>
+                            <p class="eyebrow">{{ site('texts.partners.eyebrow') }}</p>
+                            <h2 id="partners-title">{{ site('texts.partners.h2') }}</h2>
                         </div>
                         <ul class="partners-list">
                             @foreach ($partners as $partner)
@@ -189,30 +180,30 @@
             <section id="contacts" class="section">
                 <div class="wrap contacts">
                     <div>
-                        <p class="eyebrow">Контакты</p>
-                        <h2>Можно написать напрямую</h2>
+                        <p class="eyebrow">{{ site('texts.contacts.eyebrow') }}</p>
+                        <h2>{{ site('texts.contacts.h2') }}</h2>
                     </div>
                     <dl class="contact-list">
                         <div>
-                            <dt>Телефон</dt>
+                            <dt>{{ site('texts.contacts.label_phone') }}</dt>
                             <dd><a href="{{ $contacts['phone_href'] }}">{{ $contacts['phone'] }}</a></dd>
                         </div>
                         <div>
-                            <dt>Telegram</dt>
+                            <dt>{{ site('texts.contacts.label_telegram') }}</dt>
                             <dd><a href="{{ $contacts['telegram_url'] }}" rel="noreferrer" target="_blank">{{ $contacts['telegram'] }}</a></dd>
                         </div>
                         @if (filled($contacts['whatsapp_url']))
                             <div>
-                                <dt>WhatsApp</dt>
-                                <dd><a href="{{ $contacts['whatsapp_url'] }}" rel="noreferrer" target="_blank">WhatsApp</a></dd>
+                                <dt>{{ site('texts.contacts.label_whatsapp') }}</dt>
+                                <dd><a href="{{ $contacts['whatsapp_url'] }}" rel="noreferrer" target="_blank">{{ site('texts.contacts.whatsapp_text') }}</a></dd>
                             </div>
                         @endif
                         <div>
-                            <dt>Почта</dt>
+                            <dt>{{ site('texts.contacts.label_email') }}</dt>
                             <dd><a href="mailto:{{ $contacts['email'] }}">{{ $contacts['email'] }}</a></dd>
                         </div>
                         <div>
-                            <dt>Часы</dt>
+                            <dt>{{ site('texts.contacts.label_hours') }}</dt>
                             <dd>{{ $contacts['hours'] }}</dd>
                         </div>
                         <div class="visually-hidden">
@@ -226,15 +217,15 @@
             <section class="brief-cta" aria-labelledby="brief-cta-title">
                 <div class="wrap brief-cta-inner">
                     <div>
-                        <p class="eyebrow">Следующий шаг</p>
-                        <h2 id="brief-cta-title">Это займёт 3–5 минут. Либо напишите в мессенджеры</h2>
-                        <p class="section-note">После отправки брифа. Свяжемся с вами в ближайшее время</p>
+                        <p class="eyebrow">{{ site('texts.cta.eyebrow') }}</p>
+                        <h2 id="brief-cta-title">{{ site('texts.cta.h2') }}</h2>
+                        <p class="section-note">{{ site('texts.cta.note') }}</p>
                     </div>
                     <div class="brief-cta-actions">
                         <button class="btn btn-accent" type="button" data-brief-open>
-                            Обсудить проект
+                            {{ site('texts.cta.button') }}
                         </button>
-                        <nav class="brief-success-contacts" aria-label="Написать в мессенджеры">
+                        <nav class="brief-success-contacts" aria-label="{{ site('texts.cta.messengers_aria') }}">
                             @if (filled($contacts['telegram_url']))
                                 <a
                                     class="brief-contact brief-contact-tg"
@@ -242,7 +233,7 @@
                                     rel="noreferrer noopener"
                                     target="_blank"
                                 >
-                                    Telegram
+                                    {{ site('texts.cta.telegram') }}
                                 </a>
                             @endif
                             @if (filled($contacts['whatsapp_url']))
@@ -252,7 +243,7 @@
                                     rel="noreferrer noopener"
                                     target="_blank"
                                 >
-                                    WhatsApp
+                                    {{ site('texts.cta.whatsapp') }}
                                 </a>
                             @endif
                             @if (filled($contacts['phone_href']))

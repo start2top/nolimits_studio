@@ -5,17 +5,6 @@
 @section('content')
     <div class="admin-head">
         <h1>Заявки</h1>
-        <nav class="filters" aria-label="Фильтр по статусу">
-            <a class="{{ $currentStatus === '' ? 'is-active' : '' }}" href="{{ route('admin.bookings.index') }}">Все</a>
-            @foreach ($statuses as $status)
-                <a
-                    class="{{ $currentStatus === $status->value ? 'is-active' : '' }}"
-                    href="{{ route('admin.bookings.index', ['status' => $status->value]) }}"
-                >
-                    {{ $status->label() }}
-                </a>
-            @endforeach
-        </nav>
     </div>
 
     <div class="table-wrap">

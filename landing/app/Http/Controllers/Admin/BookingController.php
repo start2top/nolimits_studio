@@ -7,32 +7,22 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdateBookingRequest;
 use App\Models\Booking;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class BookingController extends Controller
 {
     /**
-     * Список заявок с фильтром по статусу.
+     * Список заявок.
      */
-    public function index(Request $request): View
+    public function index(): View
     {
-        $status = $request->string('status')->toString();
-        $statuses = BookingStatus::cases();
-
         $bookings = Booking::query()
-            ->when(
-                $status !== '' && BookingStatus::tryFrom($status),
-                fn ($query) => $query->where('status', $status)
-            )
             ->orderByDesc('slot')
-            ->paginate(20)
-            ->withQueryString();
+            ->paginate(20);
 
         return view('admin.bookings.index', [
             'bookings' => $bookings,
-            'statuses' => $statuses,
-            'currentStatus' => $status,
+            'statuses' => BookingStatus::cases(),
         ]);
     }
 

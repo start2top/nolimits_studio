@@ -2,17 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\SiteSettings;
 use Illuminate\View\View;
 
 class LandingController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(SiteSettings $settings): View
     {
         return view('landing', [
-            'services' => config('booking.services'),
+            'services' => $settings->services(),
             'contacts' => config('studio'),
-            'metrics' => config('booking.metrics'),
-            'steps' => config('booking.steps'),
+            'metrics' => $settings->metrics(),
+            'steps' => $settings->steps(),
+            'funnel' => $settings->funnel(),
             'partners' => collect(config('studio.partners', []))
                 ->filter(fn (array $partner) => filled($partner['url'] ?? null))
                 ->values()

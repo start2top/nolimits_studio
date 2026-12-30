@@ -51,6 +51,18 @@ export function initFunnel(root) {
         return;
     }
 
+    const source = root.querySelector('#system-nodes');
+    if (source?.textContent) {
+        try {
+            const parsed = JSON.parse(source.textContent);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                NODES.splice(0, NODES.length, ...parsed);
+            }
+        } catch {
+            // оставляем встроенные подписи
+        }
+    }
+
     const canvas = root.querySelector('#system-canvas');
     const caption = root.querySelector('#system-caption');
     const hint = root.querySelector('#system-hint');

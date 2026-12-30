@@ -43,7 +43,7 @@
                 @elseif ($question['type'] === 'contacts')
                     <div class="brief-contacts">
                         <div class="field">
-                            <label for="brief-name">Имя</label>
+                            <label for="brief-name">{{ site('texts.brief.label_name') }}</label>
                             <input
                                 id="brief-name"
                                 name="name"
@@ -56,7 +56,7 @@
                             <p class="field-error" data-error-for="name" hidden></p>
                         </div>
                         <div class="field">
-                            <label for="brief-contact">Телефон / Telegram</label>
+                            <label for="brief-contact">{{ site('texts.brief.label_contact') }}</label>
                             <input
                                 id="brief-contact"
                                 name="contact"
@@ -69,7 +69,7 @@
                             <p class="field-error" data-error-for="contact" hidden></p>
                         </div>
                         <div class="field">
-                            <label for="brief-email">Email</label>
+                            <label for="brief-email">{{ site('texts.brief.label_email') }}</label>
                             <input
                                 id="brief-email"
                                 name="email"
@@ -123,17 +123,17 @@
     <p class="form-status" id="brief-status" hidden></p>
 
     <div class="brief-nav">
-        <button class="btn brief-back" type="button" id="brief-prev">Назад</button>
-        <button class="btn btn-accent" type="button" id="brief-next">Далее</button>
+        <button class="btn brief-back" type="button" id="brief-prev">{{ site('texts.brief.back') }}</button>
+        <button class="btn btn-accent" type="button" id="brief-next">{{ site('texts.brief.next') }}</button>
         <button class="btn btn-accent" type="submit" form="brief-form" id="brief-submit" hidden>
-            Отправить бриф
+            {{ site('texts.brief.submit') }}
         </button>
     </div>
 
     <div class="brief-success" id="brief-success" hidden>
-        <h3 id="brief-success-title">Бриф получен</h3>
-        <p>Спасибо, ответы у меня. Свяжусь с вами в ближайшее время — обычно в течение рабочего дня.</p>
-        <p class="brief-success-ask">Если удобнее написать сразу — выберите мессенджер:</p>
+        <h3 id="brief-success-title">{{ site('texts.brief.success_title') }}</h3>
+        <p>{{ site('texts.brief.success_text') }}</p>
+        <p class="brief-success-ask">{{ site('texts.brief.success_ask') }}</p>
         <nav class="brief-success-contacts" aria-label="Связаться сейчас">
             @if (filled(config('studio.telegram_url')))
                 <a

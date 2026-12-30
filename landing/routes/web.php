@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\GoogleOAuthController;
+use App\Http\Controllers\Admin\SiteContentController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BriefController;
 use App\Http\Controllers\LandingController;
@@ -42,4 +43,11 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminBookingController::class, 'index'])->name('bookings.index');
     Route::patch('/bookings/{booking}', [AdminBookingController::class, 'update'])->name('bookings.update');
     Route::delete('/bookings/{booking}', [AdminBookingController::class, 'destroy'])->name('bookings.destroy');
+
+    Route::get('/{group}', [SiteContentController::class, 'edit'])
+        ->whereIn('group', ['texts', 'contacts', 'seo'])
+        ->name('content.edit');
+    Route::put('/{group}', [SiteContentController::class, 'update'])
+        ->whereIn('group', ['texts', 'contacts', 'seo'])
+        ->name('content.update');
 });

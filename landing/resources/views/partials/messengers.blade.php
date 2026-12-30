@@ -1,12 +1,12 @@
 @if (filled(config('studio.telegram_url')) || filled(config('studio.whatsapp_url')))
-    <nav class="messengers" aria-label="Мессенджеры">
+    <nav class="messengers" aria-label="{{ site('texts.messengers.aria') }}">
         @if (filled(config('studio.telegram_url')))
             <a
                 class="messenger messenger-tg"
                 href="{{ config('studio.telegram_url') }}"
                 rel="noreferrer noopener"
                 target="_blank"
-                aria-label="Написать в Telegram"
+                aria-label="{{ site('texts.messengers.telegram') }}"
             >
                 <span class="messenger-pulse" aria-hidden="true"></span>
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -21,7 +21,7 @@
                 href="{{ config('studio.whatsapp_url') }}"
                 rel="noreferrer noopener"
                 target="_blank"
-                aria-label="Написать в WhatsApp"
+                aria-label="{{ site('texts.messengers.whatsapp') }}"
             >
                 <span class="messenger-pulse" aria-hidden="true"></span>
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
