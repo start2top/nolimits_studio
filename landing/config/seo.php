@@ -9,6 +9,7 @@ return [
     |
     | Правьте блок «SEO» в .env. Пустые OG-поля берутся из title/description.
     | Коды верификации — из панелей Яндекс.Вебмастер и Google Search Console.
+    | Счётчики Метрики и GA4 — в админке (SEO) или YANDEX_METRIKA_ID / GOOGLE_ANALYTICS_ID.
     |
     */
 
@@ -44,6 +45,10 @@ return [
     'yandex_verification' => env('YANDEX_VERIFICATION'),
 
     'google_verification' => env('GOOGLE_SITE_VERIFICATION'),
+
+    'yandex_metrika_id' => env('YANDEX_METRIKA_ID'),
+
+    'google_analytics_id' => env('GOOGLE_ANALYTICS_ID'),
 
     'offer_title' => env('SEO_OFFER_TITLE', 'Публичная оферта — No Limits'),
 

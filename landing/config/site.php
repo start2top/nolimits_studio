@@ -245,6 +245,21 @@ return [
                     'google_verification' => ['label' => 'Google Site Verification', 'default' => ''],
                 ],
             ],
+            'analytics' => [
+                'label' => 'Счётчики и аналитика',
+                'fields' => [
+                    'yandex_metrika_id' => [
+                        'label' => 'Яндекс.Метрика',
+                        'hint' => 'Номер счётчика, только цифры. Пусто — счётчик не ставится.',
+                        'default' => '',
+                    ],
+                    'google_analytics_id' => [
+                        'label' => 'Google Analytics 4',
+                        'hint' => 'Идентификатор потока, вида G-XXXXXXXX. Пусто — тег не ставится.',
+                        'default' => '',
+                    ],
+                ],
+            ],
             'offer_seo' => [
                 'label' => 'Страница оферты (мета)',
                 'fields' => [

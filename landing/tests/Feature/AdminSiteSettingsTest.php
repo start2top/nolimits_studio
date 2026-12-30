@@ -95,4 +95,35 @@ class AdminSiteSettingsTest extends TestCase
             ->assertSee('SEO title from admin', false)
             ->assertSee('SEO description from admin', false);
     }
+
+    public function test_admin_can_enable_analytics_counters(): void
+    {
+        $admin = User::factory()->create();
+
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('mc.yandex.ru', false)
+            ->assertDontSee('googletagmanager.com/gtag', false);
+
+        $this->actingAs($admin)
+            ->put('/admin/seo', [
+                'values' => [
+                    'yandex_metrika_id' => '12345678',
+                    'google_analytics_id' => 'G-ABC123XYZ',
+                ],
+            ])
+            ->assertRedirect();
+
+        $this->actingAs($admin)
+            ->get('/admin/seo')
+            ->assertOk()
+            ->assertSee('Яндекс.Метрика')
+            ->assertSee('Google Analytics 4');
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('ym(12345678', false)
+            ->assertSee('mc.yandex.ru/watch/12345678', false)
+            ->assertSee('gtag/js?id=G-ABC123XYZ', false);
+    }
 }
