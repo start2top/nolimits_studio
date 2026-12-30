@@ -70,14 +70,38 @@ const initHashlessNav = () => {
     }
 };
 
-document.addEventListener('DOMContentLoaded', () => {
-    const heroVideo = document.querySelector('.hero-video');
-    if (
-        heroVideo instanceof HTMLVideoElement
-        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-        heroVideo.play().catch(() => {});
+const initHeroMedia = () => {
+    const media = document.querySelector('.hero-video');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (media instanceof HTMLVideoElement) {
+        if (!reduce) {
+            media.play().catch(() => {});
+        }
+
+        return;
     }
+
+    if (!(media instanceof HTMLImageElement) || reduce) {
+        return;
+    }
+
+    const durationMs = Number(media.dataset.heroLoopMs);
+    if (!Number.isFinite(durationMs) || durationMs <= 0) {
+        return;
+    }
+
+    // Chromium часто игнорирует loop в animated WebP — перезапускаем декодер.
+    let current = media;
+    window.setInterval(() => {
+        const next = current.cloneNode(true);
+        current.replaceWith(next);
+        current = next;
+    }, durationMs);
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    initHeroMedia();
 
     initHashlessNav();
 

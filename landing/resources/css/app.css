@@ -731,6 +731,8 @@ body.is-brief-open .messengers {
     background: var(--color-surface);
     color: var(--color-ink);
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transition: opacity 160ms ease;
 }
 
 .brief-modal[open] {
@@ -738,8 +740,18 @@ body.is-brief-open .messengers {
     flex-direction: column;
 }
 
+.brief-modal.is-shown {
+    opacity: 1;
+}
+
 .brief-modal::backdrop {
     background: rgba(6, 8, 12, 0.78);
+    opacity: 0;
+    transition: opacity 160ms ease;
+}
+
+.brief-modal.is-shown::backdrop {
+    opacity: 1;
 }
 
 .brief-modal-panel {
@@ -1582,9 +1594,43 @@ body.is-brief-open .messengers {
 .remember {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
     font-size: 0.9rem;
     color: var(--color-muted);
+    cursor: pointer;
+    user-select: none;
+}
+
+.remember input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    flex-shrink: 0;
+    border: 1px solid var(--color-line);
+    background: var(--color-elevated);
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+}
+
+.remember input:checked {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+}
+
+.remember input:checked::after {
+    content: '';
+    width: 0.28rem;
+    height: 0.5rem;
+    margin-bottom: 0.12rem;
+    border: solid #0c0e12;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.remember input:focus-visible {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 2px;
 }
 
 .token-box {
@@ -1814,6 +1860,11 @@ body.is-brief-open .messengers {
 
     .hero-media {
         display: none;
+    }
+
+    .brief-modal,
+    .brief-modal::backdrop {
+        transition: none;
     }
 
     .messenger-pulse::before,

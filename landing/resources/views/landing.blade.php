@@ -8,16 +8,13 @@
 @section('content')
             <section class="hero">
                 <div class="hero-media" aria-hidden="true">
-                    <video
+                    <img
                         class="hero-video"
-                        autoplay
-                        muted
-                        loop
-                        playsinline
-                        preload="metadata"
+                        src="{{ asset('media/hero.webp') }}?v={{ filemtime(public_path('media/hero.webp')) }}"
+                        alt=""
+                        decoding="async"
+                        data-hero-loop-ms="14000"
                     >
-                        <source src="{{ asset('media/hero.mp4') }}" type="video/mp4">
-                    </video>
                 </div>
                 <div class="hero-veil" aria-hidden="true"></div>
                 <div class="wrap hero-grid">

@@ -52,6 +52,8 @@ class SeoTest extends TestCase
     {
         $this->get('/admin/login')
             ->assertOk()
-            ->assertSee('noindex, nofollow', false);
+            ->assertSee('noindex, nofollow', false)
+            ->assertSee('type="checkbox"', false)
+            ->assertSee('Запомнить меня');
     }
 }

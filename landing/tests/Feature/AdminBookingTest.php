@@ -27,7 +27,8 @@ class AdminBookingTest extends TestCase
             ->get('/admin')
             ->assertOk()
             ->assertSee('Новая заявка')
-            ->assertSee('Подтверждённая');
+            ->assertSee('Подтверждённая')
+            ->assertDontSee('Google Calendar');
 
         $this->actingAs($admin)
             ->get('/admin?status=confirmed')

@@ -22,7 +22,6 @@
                 </a>
                 <div class="admin-bar-actions">
                     <a href="{{ route('landing') }}" target="_blank" rel="noreferrer">Сайт</a>
-                    <a href="{{ route('admin.google.connect') }}">Google Calendar</a>
                     <form method="post" action="{{ route('admin.logout') }}">
                         @csrf
                         <button class="link-btn" type="submit">Выйти</button>

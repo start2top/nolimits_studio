@@ -328,6 +328,10 @@ export function initBriefModal(dialog, brief) {
         return;
     }
 
+    const fadeMs = 160;
+    const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let closing = false;
+
     const isOpenTrigger = (node) => {
         if (!(node instanceof Element)) {
             return false;
@@ -348,7 +352,7 @@ export function initBriefModal(dialog, brief) {
     };
 
     const open = () => {
-        if (dialog.open) {
+        if (dialog.open || closing) {
             return;
         }
 
@@ -356,17 +360,62 @@ export function initBriefModal(dialog, brief) {
             brief.reset();
         }
 
+        dialog.classList.remove('is-shown');
         dialog.showModal();
         document.body.classList.add('is-brief-open');
+
+        if (reduceMotion()) {
+            dialog.classList.add('is-shown');
+            return;
+        }
+
+        window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+                dialog.classList.add('is-shown');
+            });
+        });
     };
 
     const close = () => {
-        if (dialog.open) {
-            dialog.close();
+        if (!dialog.open || closing) {
+            return;
         }
+
+        if (reduceMotion() || !dialog.classList.contains('is-shown')) {
+            dialog.close();
+            return;
+        }
+
+        closing = true;
+        dialog.classList.remove('is-shown');
+
+        const finish = () => {
+            dialog.removeEventListener('transitionend', onEnd);
+            window.clearTimeout(timer);
+            closing = false;
+            if (dialog.open) {
+                dialog.close();
+            }
+        };
+
+        const onEnd = (event) => {
+            if (event.target === dialog && event.propertyName === 'opacity') {
+                finish();
+            }
+        };
+
+        dialog.addEventListener('transitionend', onEnd);
+        const timer = window.setTimeout(finish, fadeMs + 60);
     };
 
+    dialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        close();
+    });
+
     dialog.addEventListener('close', () => {
+        closing = false;
+        dialog.classList.remove('is-shown');
         document.body.classList.remove('is-brief-open');
     });
 
