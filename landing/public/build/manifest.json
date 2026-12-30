@@ -1,0 +1,61 @@
+{
+  "_fonts-B79PMf29.css": {
+    "file": "assets/fonts-B79PMf29.css",
+    "src": "_fonts-B79PMf29.css"
+  },
+  "_ibm-plex-mono-400-normal-B6RhGwqP.woff2": {
+    "file": "assets/ibm-plex-mono-400-normal-B6RhGwqP.woff2",
+    "src": "_ibm-plex-mono-400-normal-B6RhGwqP.woff2"
+  },
+  "_ibm-plex-mono-400-normal-VQZwGNOI.woff": {
+    "file": "assets/ibm-plex-mono-400-normal-VQZwGNOI.woff",
+    "src": "_ibm-plex-mono-400-normal-VQZwGNOI.woff"
+  },
+  "_ibm-plex-mono-500-normal-DCk7SIos.woff2": {
+    "file": "assets/ibm-plex-mono-500-normal-DCk7SIos.woff2",
+    "src": "_ibm-plex-mono-500-normal-DCk7SIos.woff2"
+  },
+  "_ibm-plex-mono-500-normal-DRBRHyJt.woff": {
+    "file": "assets/ibm-plex-mono-500-normal-DRBRHyJt.woff",
+    "src": "_ibm-plex-mono-500-normal-DRBRHyJt.woff"
+  },
+  "_ibm-plex-sans-400-normal-CDDApCn2.woff2": {
+    "file": "assets/ibm-plex-sans-400-normal-CDDApCn2.woff2",
+    "src": "_ibm-plex-sans-400-normal-CDDApCn2.woff2"
+  },
+  "_ibm-plex-sans-400-normal-CYLoc0-x.woff": {
+    "file": "assets/ibm-plex-sans-400-normal-CYLoc0-x.woff",
+    "src": "_ibm-plex-sans-400-normal-CYLoc0-x.woff"
+  },
+  "_ibm-plex-sans-500-normal-6ng42L7E.woff2": {
+    "file": "assets/ibm-plex-sans-500-normal-6ng42L7E.woff2",
+    "src": "_ibm-plex-sans-500-normal-6ng42L7E.woff2"
+  },
+  "_ibm-plex-sans-500-normal-BgVn5rGT.woff": {
+    "file": "assets/ibm-plex-sans-500-normal-BgVn5rGT.woff",
+    "src": "_ibm-plex-sans-500-normal-BgVn5rGT.woff"
+  },
+  "_ibm-plex-sans-600-normal-Cu4Hd6ag.woff": {
+    "file": "assets/ibm-plex-sans-600-normal-Cu4Hd6ag.woff",
+    "src": "_ibm-plex-sans-600-normal-Cu4Hd6ag.woff"
+  },
+  "_ibm-plex-sans-600-normal-CuJfVYMP.woff2": {
+    "file": "assets/ibm-plex-sans-600-normal-CuJfVYMP.woff2",
+    "src": "_ibm-plex-sans-600-normal-CuJfVYMP.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-CzyEiVKw.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-Cez7-0tn.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
