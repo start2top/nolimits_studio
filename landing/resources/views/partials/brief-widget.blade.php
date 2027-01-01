@@ -162,6 +162,17 @@
                     WhatsApp
                 </a>
             @endif
+            @if (filled(config('studio.max_url')))
+                <a
+                    class="brief-contact brief-contact-max"
+                    href="{{ config('studio.max_url') }}"
+                    rel="noreferrer noopener"
+                    target="_blank"
+                >
+                    @include('partials.icon-max')
+                    MAX
+                </a>
+            @endif
             @if (filled(config('studio.phone_href')))
                 <a class="brief-contact brief-contact-phone" href="{{ config('studio.phone_href') }}">
                     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">

@@ -52,13 +52,17 @@ class BriefTest extends TestCase
             ->assertSee(config('studio.phone'), false)
             ->assertSee(config('studio.telegram_url'), false)
             ->assertSee(config('studio.whatsapp_url'), false)
+            ->assertSee(config('studio.max_url'), false)
+            ->assertSee('messenger-max', false)
             ->assertSee('Оставить заявку')
             ->assertSee('Начать')
             ->assertSee('Обсудить проект')
             ->assertSee('id="brief-modal"', false)
             ->assertSee('data-brief-open', false)
             ->assertSee('data-store-url="/brief"', false)
-            ->assertSee('Это займёт 3–5 минут. Либо напишите в мессенджеры')
+            ->assertSee('Следующий шаг')
+            ->assertSee('Хватит тянуть — действуйте оставьте заявку, и получите прозрачный расчёт с ценой и планом.', false)
+            ->assertDontSee('brief-cta-arrow', false)
             ->assertDontSee('Выберите время — перезвоним сами.')
             ->assertDontSee('id="booking-widget"', false);
     }

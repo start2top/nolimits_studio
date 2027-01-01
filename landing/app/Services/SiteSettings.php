@@ -81,7 +81,7 @@ class SiteSettings
     public function overlay(): void
     {
         $contacts = $this->storedPayload('contacts');
-        foreach (['phone', 'phone_href', 'email', 'telegram', 'telegram_url', 'whatsapp_url', 'hours', 'address'] as $key) {
+        foreach (['phone', 'phone_href', 'email', 'telegram', 'telegram_url', 'whatsapp_url', 'max_url', 'hours', 'address'] as $key) {
             if (array_key_exists($key, $contacts)) {
                 config(['studio.'.$key => $contacts[$key]]);
             }

@@ -8,7 +8,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | Всё, что видно на лендинге. Меняется через .env (блок «Студия»).
-    | Пустой STUDIO_WHATSAPP_URL скрывает кнопку WhatsApp.
+    | Пустой STUDIO_WHATSAPP_URL / STUDIO_MAX_URL скрывает соответствующую кнопку.
     | Партнёрские URL: STUDIO_PARTNER_JIVO_URL, STUDIO_PARTNER_SPRINTHOST_URL.
     |
     */
@@ -24,6 +24,8 @@ return [
     'telegram_url' => env('STUDIO_TELEGRAM_URL', 'https://t.me/nolimits_studio'),
 
     'whatsapp_url' => env('STUDIO_WHATSAPP_URL', 'https://wa.me/79198521845'),
+
+    'max_url' => env('STUDIO_MAX_URL', 'https://max.ru/u/f9LHodD0cOKG_v0CoaceaUT8H1YnF93w8DNV_rgOqzNm0suV9XThR_33LUg'),
 
     'address' => env('STUDIO_ADDRESS', 'Оренбург, удалённо и по РФ'),
 

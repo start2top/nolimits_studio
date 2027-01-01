@@ -53,6 +53,17 @@ class AdminSiteSettingsTest extends TestCase
             ->assertSee('Новый заголовок студии');
     }
 
+    public function test_admin_contacts_form_has_max_url(): void
+    {
+        $admin = User::factory()->create();
+
+        $this->actingAs($admin)
+            ->get('/admin/contacts')
+            ->assertOk()
+            ->assertSee('Ссылка MAX', false)
+            ->assertSee('name="values[max_url]"', false);
+    }
+
     public function test_admin_can_update_contacts(): void
     {
         $admin = User::factory()->create();
@@ -66,6 +77,7 @@ class AdminSiteSettingsTest extends TestCase
                     'telegram' => '@example',
                     'telegram_url' => 'https://t.me/example',
                     'whatsapp_url' => 'https://wa.me/79000000000',
+                    'max_url' => 'https://max.ru/u/example',
                 ],
             ])
             ->assertRedirect();
@@ -74,7 +86,8 @@ class AdminSiteSettingsTest extends TestCase
             ->assertOk()
             ->assertSee('+7 900 000 00 00', false)
             ->assertSee('hello@example.com', false)
-            ->assertSee('https://t.me/example', false);
+            ->assertSee('https://t.me/example', false)
+            ->assertSee('https://max.ru/u/example', false);
     }
 
     public function test_admin_can_update_seo_title(): void

@@ -371,6 +371,17 @@ body {
     background: #25d366;
 }
 
+.messenger-max {
+    background: #471aff;
+}
+
+.messenger-max .messenger-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
 .messenger-pulse,
 .messenger-pulse::before,
 .messenger-pulse::after {
@@ -397,6 +408,12 @@ body {
 .messenger-wa .messenger-pulse::before,
 .messenger-wa .messenger-pulse::after {
     background: #25d366;
+}
+
+.messenger-max .messenger-pulse,
+.messenger-max .messenger-pulse::before,
+.messenger-max .messenger-pulse::after {
+    background: #471aff;
 }
 
 .messenger-pulse::after {
@@ -721,7 +738,7 @@ body {
 .brief-cta-actions {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
     gap: 0.85rem;
 }
 
@@ -1018,9 +1035,31 @@ body.is-brief-open .messengers {
     background: #25d366;
 }
 
+.brief-contact-max {
+    background: #471aff;
+}
+
 .brief-contact-phone {
     background: var(--color-accent);
     color: #0c0e12;
+}
+
+.brief-contact-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.brief-contact-icon svg {
+    width: 1.28rem;
+    height: 1.28rem;
+}
+
+.brief-contact-max.brief-contact-icon {
+    background: linear-gradient(160deg, #5ad4ff 0%, #4b74ff 40%, #b14dff 100%);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1030,6 +1069,10 @@ body.is-brief-open .messengers {
 
     .brief-contact-wa:hover {
         background: #1ebe5d;
+    }
+
+    .brief-contact-max:hover {
+        background: #6e1aff;
     }
 
     .brief-contact-phone:hover {
@@ -1668,7 +1711,7 @@ body.is-brief-open .messengers {
     .hero-actions .btn,
     .brief-teaser .btn,
     .brief-cta-inner .btn,
-    .brief-contact {
+    .brief-contact:not(.brief-contact-icon) {
         width: 100%;
     }
 

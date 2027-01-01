@@ -16,6 +16,7 @@
     $sameAs = array_values(array_filter([
         config('studio.telegram_url'),
         config('studio.whatsapp_url'),
+        config('studio.max_url'),
     ]));
     $schema = [
         '@context' => 'https://schema.org',

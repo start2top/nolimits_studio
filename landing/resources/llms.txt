@@ -22,10 +22,11 @@
 
 ## Контакты
 
-- [Контакты и мессенджеры](https://nolimitslab.ru/#contacts): телефон, Telegram, WhatsApp, почта и форма брифа
+- [Контакты и мессенджеры](https://nolimitslab.ru/#contacts): телефон, Telegram, WhatsApp, MAX, почта и форма брифа
 - Телефон: +7 919 852 18 45
 - Telegram: https://t.me/nolimits_studio
 - WhatsApp: https://wa.me/79198521845
+- MAX: https://max.ru/u/f9LHodD0cOKG_v0CoaceaUT8H1YnF93w8DNV_rgOqzNm0suV9XThR_33LUg
 - Почта: nolimitslab@yandex.ru
 - Сайт: https://nolimitslab.ru
 
