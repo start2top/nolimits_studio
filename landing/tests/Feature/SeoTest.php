@@ -84,6 +84,30 @@ class SeoTest extends TestCase
             ->assertDontSee("Allow: /\n", false);
     }
 
+    public function test_missing_page_is_404_with_home_link(): void
+    {
+        $this->get('/kugbkkrfck-404-audit')
+            ->assertNotFound()
+            ->assertSee('Страница не найдена — No Limits', false)
+            ->assertSee('noindex, follow', false)
+            ->assertSee('На главную', false)
+            ->assertSee('href="'.url('/').'"', false)
+            ->assertDontSee('application/ld+json', false)
+            ->assertDontSee('rel="canonical"', false);
+    }
+
+    public function test_llms_txt_is_public(): void
+    {
+        $this->get('/llms.txt')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
+            ->assertSee('# No Limits Lab', false)
+            ->assertSee('https://nolimitslab.ru/#services', false)
+            ->assertSee('https://t.me/nolimits_studio', false)
+            ->assertSee('nolimitslab@yandex.ru', false)
+            ->assertHeaderMissing('Set-Cookie');
+    }
+
     public function test_admin_is_noindex(): void
     {
         $this->get('/admin/login')

@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\SiteContentController;
 use App\Http\Controllers\BriefController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\LlmsTxtController;
 use App\Http\Controllers\OfferController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
@@ -27,6 +28,9 @@ Route::get('/robots.txt', RobotsController::class)
 Route::get('/sitemap.xml', SitemapController::class)
     ->withoutMiddleware($seoWithoutSession)
     ->name('sitemap');
+Route::get('/llms.txt', LlmsTxtController::class)
+    ->withoutMiddleware($seoWithoutSession)
+    ->name('llms');
 
 Route::post('/brief', [BriefController::class, 'store'])
     ->middleware('throttle:8,1')

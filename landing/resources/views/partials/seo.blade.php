@@ -6,7 +6,12 @@
     $seoImage = config('seo.og_image');
     $seoImageUrl = str_starts_with((string) $seoImage, 'http') ? $seoImage : url($seoImage);
     $canonical = rtrim((string) config('app.url'), '/').(request()->path() === '/' ? '' : '/'.ltrim(request()->path(), '/'));
-    $index = config('seo.index') ? 'index, follow' : 'noindex, nofollow';
+    $index = trim($__env->yieldContent('robots'));
+    if ($index === '') {
+        $index = config('seo.index') ? 'index, follow' : 'noindex, nofollow';
+    }
+    $skipSchema = filled(trim($__env->yieldContent('skip_schema')));
+    $skipCanonical = filled(trim($__env->yieldContent('skip_canonical')));
     $phone = preg_replace('/[^\d+]/', '', (string) config('studio.phone_href')) ?: '+79198521845';
     $sameAs = array_values(array_filter([
         config('studio.telegram_url'),
@@ -89,7 +94,9 @@
     <meta name="keywords" content="{{ config('seo.keywords') }}">
 @endif
 <meta name="robots" content="{{ $index }}">
-<link rel="canonical" href="{{ $canonical }}">
+@unless ($skipCanonical)
+    <link rel="canonical" href="{{ $canonical }}">
+@endunless
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
@@ -111,4 +118,6 @@
     <meta name="google-site-verification" content="{{ config('seo.google_verification') }}">
 @endif
 
-<script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) !!}</script>
+@unless ($skipSchema)
+    <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) !!}</script>
+@endunless
