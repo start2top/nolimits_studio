@@ -15,6 +15,7 @@
         <a class="skip-link" href="@yield('skip_href', '#content')">@yield('skip_label', 'К содержанию')</a>
         <p class="visually-hidden">
             Веб-студия в {{ config('seo.city') }}, {{ config('seo.region') }}. Удалённо по всей России.
+            Заказать сайт под ключ недорого. Сайт под ключ стоимость, сайт под ключ цена, сайт под ключ недорого.
         </p>
 
         <header class="site-header">

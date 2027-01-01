@@ -20,8 +20,12 @@ class SeoTest extends TestCase
             ->assertSee('No Limits — эффективный сайт для любого бизнеса', false)
             ->assertSee('geo.placename', false)
             ->assertSee('Веб-студия в Оренбург', false)
+            ->assertSee('сайт под ключ недорого', false)
+            ->assertSee('сайт под ключ стоимость', false)
+            ->assertSee('заказать сайт под ключ недорого', false)
+            ->assertSee('сайт под ключ цена', false)
+            ->assertSee('name="keywords"', false)
             ->assertDontSee('Веб-студия · Оренбург · по РФ', false)
-            ->assertDontSee('name="keywords"', false)
             ->assertDontSee('twitter:card', false)
             ->assertDontSee('name="ICBM"', false)
             ->assertDontSee('hreflang', false);

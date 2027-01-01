@@ -85,6 +85,9 @@
 @endphp
 <title>{{ $seoTitle }}</title>
 <meta name="description" content="{{ $seoDescription }}">
+@if (filled(config('seo.keywords')))
+    <meta name="keywords" content="{{ config('seo.keywords') }}">
+@endif
 <meta name="robots" content="{{ $index }}">
 <link rel="canonical" href="{{ $canonical }}">
 
